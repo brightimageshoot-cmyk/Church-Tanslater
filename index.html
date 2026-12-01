@@ -237,7 +237,7 @@ body.load .kv b{color:#fff;font-family:var(--font-en)}
    1. 設定區（時間常數與門檻集中在這裡；09b 第 3 節第 7 項）
    ===================================================================== */
 const CONFIG = {
-  VERSION: 'cut10b-2026-12-01',
+  VERSION: 'cut10d-2026-12-01',
   TRANSPORT: 'peerjs',              // 廣播給手機／手機收字幕用哪一種做法（第一版只有 peerjs）
   ROOM_PREFIX: 'abu',               // 房號簡稱（06 第 10 題）
   CODE_LEN: 16,                     // 講台驗證碼（網址的 v=）：公鑰 SPKI 的 SHA-256 指紋，base64url（RFC 4648 §5、不補 =）前 16 碼＝96 位元
@@ -1495,10 +1495,11 @@ function pickVoice(langCode) {
   const synth = window.speechSynthesis; if (!synth) return null;
   let vs = []; try { vs = synth.getVoices() || []; } catch (e) {}
   if (!vs.length) return undefined;
-  const key = keyOfCode(langCode) === 'yue' ? 'zh' : keyOfCode(langCode);   // 粵語譯文用中文聲音朗讀（避開 zh-HK 粵語聲音）
+  const isYue = keyOfCode(langCode) === 'yue';
+  const key = isYue ? 'zh' : keyOfCode(langCode);   // 粵語譯文只用粵語聲音（zh-HK），沒有就不念，不改用國語聲音
   const norm = v => String(v.lang || '').replace(/_/g, '-').toLowerCase();
   const cantonese = v => /(^|-)hk$|yue|zh-hk|cantonese|粵|廣東/.test(norm(v) + ' ' + String(v.name || '').toLowerCase());
-  const cands = vs.filter(v => !cantonese(v));
+  const cands = isYue ? vs.filter(v => cantonese(v)) : vs.filter(v => !cantonese(v));
   const ofKey = v => key === 'zh' ? /^(zh|cmn)/.test(norm(v)) : norm(v).startsWith(key);
   const saved = LS.get('voice.' + langCode, '');
   let pick = saved ? cands.find(v => v.name === saved && ofKey(v)) : null;
