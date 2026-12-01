@@ -237,7 +237,7 @@ body.load .kv b{color:#fff;font-family:var(--font-en)}
    1. 設定區（時間常數與門檻集中在這裡；09b 第 3 節第 7 項）
    ===================================================================== */
 const CONFIG = {
-  VERSION: 'cut10e-2026-12-01',
+  VERSION: 'cut20-40-2026-12-01',
   TRANSPORT: 'peerjs',              // 廣播給手機／手機收字幕用哪一種做法（第一版只有 peerjs）
   ROOM_PREFIX: 'abu',               // 房號簡稱（06 第 10 題）
   CODE_LEN: 16,                     // 講台驗證碼（網址的 v=）：公鑰 SPKI 的 SHA-256 指紋，base64url（RFC 4648 §5、不補 =）前 16 碼＝96 位元
@@ -270,7 +270,7 @@ const CONST = {
   HEARTBEAT_MS: 5000,               // 「我還在」每 5 秒一次
   DEAD_AFTER_MS: 15000,             // 15 秒沒收到算斷線
   FORCE_CUT_MS: 10000,              // 強制切句：10 秒
-  FORCE_CUT_CJK_MIN: 20, FORCE_CUT_CJK_MAX: 40, FORCE_CUT_EN_WORDS: 20, // 中韓 20–40 字、英文約 20 個單字
+  FORCE_CUT_CJK_MIN: 20, FORCE_CUT_CJK_MAX: 40, FORCE_CUT_EN_WORDS: 20, // 中韓粵日 20–40 字（到 20 字遇標點就切，到 40 字一定切）、英文 20 個單字
   REC_RESTART_DELAY_MS: 300,        // 辨識自己停掉後 0.3 秒重開
   REC_RESTART_RED: 10, REC_RESTART_WINDOW_MS: 60000, // 1 分鐘內重開超過 10 次 → 紅燈
   REC_NET_BACKOFF_MAX_MS: 10000,    // 網路錯誤時重開間隔逐次拉長，最多 10 秒
