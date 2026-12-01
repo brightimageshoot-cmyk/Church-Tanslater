@@ -237,7 +237,7 @@ body.load .kv b{color:#fff;font-family:var(--font-en)}
    1. 設定區（時間常數與門檻集中在這裡；09b 第 3 節第 7 項）
    ===================================================================== */
 const CONFIG = {
-  VERSION: 'cut10d-2026-12-01',
+  VERSION: 'cut10e-2026-12-01',
   TRANSPORT: 'peerjs',              // 廣播給手機／手機收字幕用哪一種做法（第一版只有 peerjs）
   ROOM_PREFIX: 'abu',               // 房號簡稱（06 第 10 題）
   CODE_LEN: 16,                     // 講台驗證碼（網址的 v=）：公鑰 SPKI 的 SHA-256 指紋，base64url（RFC 4648 §5、不補 =）前 16 碼＝96 位元
@@ -922,13 +922,13 @@ class Hub {
 
 /* 測試播放：用預先準備的文字代替收音和翻譯，不呼叫翻譯服務（09b 第 3 節第 5 項） */
 const DEMO = [
-  { zh: '各位弟兄姊妹平安，歡迎來到今天的主日聚會。', ko: '사랑하는 성도 여러분, 평안하십니까. 오늘 주일 예배에 오신 것을 환영합니다.', en: 'Peace be with you, brothers and sisters. Welcome to our Sunday service.' },
-  { zh: '今天我們要一起分享的經文是約翰福音三章十六節。', ko: '오늘 함께 나눌 말씀은 요한복음 3장 16절입니다.', en: 'The passage we will share today is John 3:16.' },
-  { zh: '神愛世人，甚至將祂的獨生子賜給他們，叫一切信祂的，不至滅亡，反得永生。', ko: '하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 그를 믿는 자마다 멸망하지 않고 영생을 얻게 하려 하심이라.', en: 'For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.' },
-  { zh: '我們每天都要靠著神的恩典悔改，回到祂的面前。', ko: '우리는 매일 하나님의 은혜로 회개하며 그분 앞으로 돌아가야 합니다.', en: 'Every day we must repent by the grace of God and return to Him.' },
-  { zh: '請長老、執事和勸士們一起站起來為教會禱告。', ko: '장로님, 집사님, 권사님들께서 함께 일어나 교회를 위해 기도해 주시기 바랍니다.', en: 'Elders, deacons, and senior deaconesses, please stand and pray together for the church.' },
-  { zh: '這段話不是要我們害怕，而是要我們知道主有多愛我們。', ko: '이 말씀은 우리를 두렵게 하려는 것이 아니라 주님께서 우리를 얼마나 사랑하시는지 알게 하려는 것입니다.', en: 'This word is not meant to make us afraid, but to show us how much the Lord loves us.' },
-  { zh: '阿們，我們一起來讚美主。', ko: '아멘, 함께 주님을 찬양합시다.', en: 'Amen, let us praise the Lord together.' },
+  { zh: '各位弟兄姊妹平安，歡迎來到今天的主日聚會。', ko: '사랑하는 성도 여러분, 평안하십니까. 오늘 주일 예배에 오신 것을 환영합니다.', en: 'Peace be with you, brothers and sisters. Welcome to our Sunday service.', ja: '兄弟姉妹の皆さん、平安がありますように。今日の主日礼拝へようこそ。' },
+  { zh: '今天我們要一起分享的經文是約翰福音三章十六節。', ko: '오늘 함께 나눌 말씀은 요한복음 3장 16절입니다.', en: 'The passage we will share today is John 3:16.', ja: '今日ご一緒に分かち合う御言葉は、ヨハネによる福音書3章16節です。' },
+  { zh: '神愛世人，甚至將祂的獨生子賜給他們，叫一切信祂的，不至滅亡，反得永生。', ko: '하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 그를 믿는 자마다 멸망하지 않고 영생을 얻게 하려 하심이라.', en: 'For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.', ja: '神は世を愛されました。その独り子をお与えになるほどに。御子を信じる者が一人も滅びず、永遠の命を得るためです。' },
+  { zh: '我們每天都要靠著神的恩典悔改，回到祂的面前。', ko: '우리는 매일 하나님의 은혜로 회개하며 그분 앞으로 돌아가야 합니다.', en: 'Every day we must repent by the grace of God and return to Him.', ja: '私たちは毎日、神の恵みによって悔い改め、み前に立ち返らなければなりません。' },
+  { zh: '請長老、執事和勸士們一起站起來為教會禱告。', ko: '장로님, 집사님, 권사님들께서 함께 일어나 교회를 위해 기도해 주시기 바랍니다.', en: 'Elders, deacons, and senior deaconesses, please stand and pray together for the church.', ja: '長老、執事、勧士の皆さん、どうぞご一緒に立ち上がって教会のためにお祈りください。' },
+  { zh: '這段話不是要我們害怕，而是要我們知道主有多愛我們。', ko: '이 말씀은 우리를 두렵게 하려는 것이 아니라 주님께서 우리를 얼마나 사랑하시는지 알게 하려는 것입니다.', en: 'This word is not meant to make us afraid, but to show us how much the Lord loves us.', ja: 'このみ言葉は私たちを恐れさせるためではなく、主がどれほど私たちを愛しておられるかを知らせるためのものです。' },
+  { zh: '阿們，我們一起來讚美主。', ko: '아멘, 함께 주님을 찬양합시다.', en: 'Amen, let us praise the Lord together.', ja: 'アーメン、ご一緒に主を賛美しましょう。' },
 ];
 function splitParts(text, langCode, n) {
   n = Math.max(1, Math.min(50, n | 0));
@@ -973,7 +973,8 @@ class Playback {
     const lang = typeof it.lang === 'string' && keyOfCode(it.lang) ? it.lang : ctx.lang;
     const srcLang = typeof it.srcLang === 'string' && keyOfCode(it.srcLang) ? it.srcLang : ctx.srcLang;
     let text, src = typeof it.src === 'string' ? it.src : '';
-    if (it.texts) { text = it.texts[keyOfCode(lang)]; src = it.texts[keyOfCode(srcLang)] || ''; } else text = it.text;
+    const tk = k => k === 'yue' ? 'zh' : k;   // 粵語譯文的示範句用中文（書面）
+    if (it.texts) { text = it.texts[tk(keyOfCode(lang))]; src = it.texts[tk(keyOfCode(srcLang))] || ''; } else text = it.text;
     const partials = Array.isArray(it.partials) && it.partials.length ? it.partials.map(String) : splitParts(text, lang, it.parts == null ? 6 : it.parts);
     if (text == null) text = partials[partials.length - 1];
     const gap = typeof it.gapMs === 'number' ? it.gapMs : 200;
